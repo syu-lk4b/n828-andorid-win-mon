@@ -1,0 +1,32 @@
+{
+  "parameters": {
+    "screen_angle_deg": 60.0,
+    "stand_width": 70.0,
+    "base_depth": 76.0,
+    "base_rear_height": 3.0,
+    "back_contact_height_along_phone": 36.0,
+    "front_stop_height_along_phone": 3.0,
+    "bottom_edge_y": 20.0,
+    "bottom_edge_z": 5.0,
+    "seat_bottom_clearance": 0.5,
+    "rear_clearance": 0.5,
+    "front_clearance": 1.0,
+    "front_stop_thickness": 3.0,
+    "edge_bevel": 0.6,
+    "case_width": 72.0,
+    "case_thickness": 13.2
+  },
+  "triangle_count": 68,
+  "non_manifold_edges": 0,
+  "solid_volume_mm3": 89590.26111501419,
+  "print_bounds_mm": [
+    76.0,
+    35.53143231942018,
+    70.0
+  ],
+  "slot_gap_mm": 14.7,
+  "profile_chamfer_mm": 0.6,
+  "approximate_phone_COM_y_mm": 32.28423233502271,
+  "physical_fit_verified": false,
+  "note": "Standalone detachable gravity cradle. 60-degree nominal pose. Not locked to case. CPU-generated STL and OBJ; Blender generator pending execution."
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "file": "outputs/N828t_PLA_PETG_trial_no_lip.stl",
+    "triangles": 1504,
+    "non_two_use_edges": 0,
+    "connected_components": 1,
+    "collapsed_triangles": 0
+  },
+  {
+    "file": "outputs/N828t_thin_fit_frame.stl",
+    "triangles": 1008,
+    "non_two_use_edges": 0,
+    "connected_components": 1,
+    "collapsed_triangles": 0
+  },
+  {
+    "file": "outputs/N828t_TPU_case.stl",
+    "triangles": 1504,
+    "non_two_use_edges": 0,
+    "connected_components": 1,
+    "collapsed_triangles": 0
+  }
+]

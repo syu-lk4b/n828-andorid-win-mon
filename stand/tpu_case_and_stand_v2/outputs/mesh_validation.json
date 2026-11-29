@@ -1,0 +1,35 @@
+[
+  {
+    "file": "N828t_TPU_case.stl",
+    "bounds_mm": [
+      72.0,
+      136.8000030517578,
+      13.199999809265137
+    ],
+    "triangles": 1504,
+    "non_manifold_edges": 0,
+    "volume_mm3": 19967.560092602387
+  },
+  {
+    "file": "N828t_PLA_PETG_trial_no_lip.stl",
+    "bounds_mm": [
+      72.0,
+      136.8000030517578,
+      13.199999809265137
+    ],
+    "triangles": 1504,
+    "non_manifold_edges": 0,
+    "volume_mm3": 19915.103009197635
+  },
+  {
+    "file": "N828t_thin_fit_frame.stl",
+    "bounds_mm": [
+      72.0,
+      136.8000030517578,
+      4.0
+    ],
+    "triangles": 1008,
+    "non_manifold_edges": 0,
+    "volume_mm3": 2842.002353169325
+  }
+]

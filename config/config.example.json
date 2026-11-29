@@ -1,0 +1,7 @@
+{
+  "PythonPath": "<auto-detected>",
+  "AdbPath": "<auto-detected or -AdbPath>",
+  "IgcPath": "<optional iGC.Lite installation>",
+  "Port": 8766,
+  "EnableRgb": false
+}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Mac 监控</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b13;color:#d8e8f0;font-family:Arial,"Droid Sans",sans-serif}body{padding:8px 10px;background-image:-webkit-linear-gradient(top,rgba(0,240,208,.025) 1px,transparent 1px);background-size:100% 4px}.dashboard{width:100%;height:100%;max-width:1400px;margin:auto}
+.header{height:32px;margin-bottom:6px;border-bottom:1px solid #173e47;position:relative}.header:after{content:"";position:absolute;bottom:-1px;left:0;width:56px;height:2px;background:#00f0d0}.brand{font-family:"Courier New",monospace;font-size:18px;font-weight:bold;letter-spacing:2px;color:#ecfaff;text-shadow:2px 0 #872551;line-height:18px}.brand em{font-style:normal;color:#ff4b9d}.header-left{float:left}.header-right{float:right;text-align:right}.subtitle{font-size:8px;color:#738d9e;margin-top:3px;letter-spacing:.5px}.live{display:inline-block;font-family:"Courier New",monospace;font-size:10px;color:#00f0d0;border:1px solid #166459;padding:2px 8px;background:#0a2425;letter-spacing:1px}.live.stale{border-color:#9e6b2a;color:#ffbf58;background:#2e2119}.header-code{font-family:"Courier New",monospace;font-size:7px;color:#60808c;margin-top:3px}
+.panels{width:100%;table-layout:fixed;border-spacing:0;margin-bottom:6px}.panels>tbody>tr>td{width:26%;padding:0 3px;vertical-align:top}.panels>tbody>tr>td:first-child{padding-left:0}.panels>tbody>tr>td:last-child{width:48%;padding-right:0}
+.ai-panels>tbody>tr>td,.ai-panels>tbody>tr>td:last-child{width:50%}
+.card{height:100%;padding:7px 9px;background:#0d1723;border:1px solid #204c56;position:relative;overflow:hidden}.card:before,.card:after{content:"";position:absolute;width:13px;height:3px;left:-1px;top:-1px;background:#00f0d0}.card:after{left:auto;top:auto;right:-1px;bottom:-1px}.gpu-card{border-color:#66334f}.gpu-card:before,.gpu-card:after{background:#ff4b9d}.memory{border-color:#675437}.memory:before,.memory:after{background:#ffbf58}
+.label{font-family:"Courier New",monospace;font-size:8px;letter-spacing:1px;color:#698c9f}.card-title{font-family:"Courier New",monospace;font-size:12px;letter-spacing:2px;margin-top:2px}.cpu{color:#00f0d0}.gpu{color:#ff4b9d}.amber{color:#ffbf58}
+.number{font-family:"Courier New",monospace;font-size:40px;font-weight:bold;letter-spacing:-3px;line-height:1;margin:4px 0 5px;text-shadow:0 0 14px rgba(0,240,208,.2)}.unit{font-size:14px;letter-spacing:0;margin-left:3px;font-weight:normal;color:#657c8e}
+.track{height:4px;background:#1b2d3a;overflow:hidden}.fill{height:100%;width:0;background:#00f0d0}.gpu-fill{background:#ff4b9d}.caption{font-size:7px;letter-spacing:.3px;color:#698a9b;margin-top:5px;white-space:nowrap;overflow:hidden}
+.mini-bars{height:14px;margin-top:3px;line-height:14px;white-space:nowrap;overflow:hidden}.mini-bars i{display:inline-block;vertical-align:bottom;width:4%;margin-right:1.4%;background:#00f0d0;height:0}.gpu-history i{width:2.6%;margin-right:1.55%;background:#ff4b9d}
+.memory-top{overflow:hidden}.memory .card-title{margin:0}.pressure{float:right;font-size:8px;color:#00f0d0;margin-top:2px}.memory .label{margin-top:2px}.memory-value{font-family:"Courier New",monospace;font-size:30px;letter-spacing:-2px;line-height:1;margin:4px 0 6px;color:#ffbf58;white-space:nowrap}.memory-total{font-size:13px;color:#91a2ad;letter-spacing:-.5px}.memory-bar{width:100%;height:6px;border-spacing:0;background:#26333b;overflow:hidden;table-layout:fixed}.memory-bar td{padding:0;height:6px}.app{background:#00f0d0}.wired{background:#ff4b9d}.compressed{background:#ffbf58}.legend{width:100%;border-spacing:0;table-layout:fixed;margin-top:5px;font-size:8px;color:#72909f}.legend td{padding:0;white-space:nowrap}.legend b{display:block;font-family:"Courier New",monospace;color:#dbedf5;font-size:11px;font-weight:normal;margin-top:2px}.dot{display:inline-block;width:4px;height:4px;margin:0 4px 1px 0}
+/* AI usage cards */
+.claude-card{border-color:#6a3b2a}.claude-card:before,.claude-card:after{background:#ff7a45}.codex-card{border-color:#3e3670}.codex-card:before,.codex-card:after{background:#9d8cff}.claude{color:#ff7a45}.codex{color:#9d8cff}
+.ai-head{overflow:hidden;height:28px}.ai-head .card-title{float:left;margin:0;line-height:14px}.plan{float:right;font-family:"Courier New",monospace;font-size:9px;letter-spacing:1px;border:1px solid #3a4a58;color:#9fb6c4;padding:1px 6px;margin-top:2px}
+.meters{width:100%;border-spacing:0;table-layout:fixed;margin-top:3px}.meters td{padding:0;vertical-align:middle}.meter-key{width:50px;font-family:"Courier New",monospace;font-size:10px;color:#a9c0cd;letter-spacing:.5px;white-space:nowrap}.meter-key small{font-size:7px;color:#56707f;letter-spacing:0}.meter-pct{width:58px;text-align:right;font-family:"Courier New",monospace;font-size:26px;font-weight:bold;letter-spacing:-2px;line-height:1}.meter-pct .unit{font-size:10px;margin-left:1px}.meter-reset{display:block;font-family:"Courier New",monospace;font-size:8px;font-weight:normal;letter-spacing:0;color:#7f9cab;margin-top:3px}
+.gauge{position:relative;height:10px;background:#16222d;margin:0 8px 0 2px}.gauge-fill{position:absolute;left:0;top:0;bottom:0;width:0}.gauge-seg{position:absolute;left:0;top:0;right:0;bottom:0;background-image:-webkit-linear-gradient(left,transparent 80%,#0d1723 80%);background-image:linear-gradient(to right,transparent 80%,#0d1723 80%);background-size:6px 100%}.gauge-time{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#ecfaff;display:none}
+.meter-gap td{height:6px}
+.ai-foot{float:left;clear:left;font-family:"Courier New",monospace;font-size:8px;line-height:10px;color:#6d8a99;white-space:nowrap;overflow:hidden;margin-top:2px}.ai-foot b{color:#dbedf5;font-weight:normal;font-size:10px}.ai-sync{margin-left:6px;color:#56707f}
+.hot{color:#ff3b6b!important}.warm{color:#ffbf58!important}.reset-tag{color:#00f0d0}
+.details{height:30px;width:100%;table-layout:fixed;border-spacing:0;margin-bottom:4px}.details td{padding:0 9px;border:1px solid #203543;width:33.33%;background:#0c1420;vertical-align:middle}.details td+td{border-left:0}.detail-key{font-family:"Courier New",monospace;font-size:7px;letter-spacing:1px;color:#657f90}.detail-value{font-family:"Courier New",monospace;font-size:11px;margin-top:2px;color:#c0d8e5;white-space:nowrap}.detail-small{font-size:8px;color:#6e91a4;margin-left:7px}
+.footer{height:12px;line-height:12px;font-family:"Courier New",monospace;font-size:8px;color:#5c8193;overflow:hidden;letter-spacing:.4px}.footer-right{float:right}#updated{color:#00f0d0;margin-left:9px}#error{display:inline;color:#ffbf58;letter-spacing:0;font-family:Arial,sans-serif;margin-left:8px;font-size:8px}
+.compact .number{font-size:30px;margin:2px 0 3px}.compact .mini-bars{height:8px;line-height:8px}.compact .memory-value{font-size:24px;margin:2px 0 4px}.compact .memory .label,.compact .caption{display:none}.compact .legend{margin-top:4px}.compact .meter-pct{font-size:20px}.compact .meter-gap td{height:3px}
+.roomy .number{font-size:64px;margin:10px 0 12px}.roomy .memory-value{font-size:46px;margin:12px 0 14px}.roomy .mini-bars{height:22px;line-height:22px}.roomy .meter-pct{font-size:38px;width:92px}.roomy .meter-key{width:70px;font-size:13px}.roomy .gauge{height:14px}.roomy .meter-gap td{height:16px}.roomy .meter-reset{font-size:10px}.roomy .ai-foot{font-size:10px;line-height:13px}.roomy .ai-head{height:34px}.roomy .ai-foot b{font-size:13px}
+.portrait .brand{font-size:15px}.portrait .number{font-size:34px;letter-spacing:-2px}.portrait .unit{font-size:11px}.portrait .memory-value{font-size:22px}.portrait .memory-total{font-size:10px}.portrait .legend{font-size:7px}.portrait .legend b{font-size:9px}.portrait .card{padding:7px 6px}.portrait .card-title{font-size:10px;letter-spacing:0}.portrait .pressure{float:none;font-size:7px}.portrait .details td{padding:0 5px}.portrait .detail-value{font-size:9px}.portrait .detail-small{display:none}.portrait .meter-pct{font-size:22px;width:52px}.portrait .meter-key{width:40px;font-size:9px}.portrait .meter-key small{display:none}.portrait .gauge{margin:0 4px 0 1px}.portrait .plan{font-size:8px;padding:1px 3px}.portrait .ai-foot{font-size:7px}.portrait .ai-sync{display:none}
+</style></head><body><div class="dashboard">
+<div class="header"><div class="header-left"><div class="brand">MAC <em>//</em> DECK</div><div class="subtitle" id="machine">系统遥测终端 / 等待数据</div></div><div class="header-right"><span class="live stale" id="live">等待连接</span><div class="header-code">SYSTEM + AI QUOTA TELEMETRY / V.03</div></div></div>
+<table class="panels" id="panels"><tr>
+<td><div class="card"><div class="label">01 / PROCESSOR</div><div class="card-title cpu">CPU</div><div class="number cpu"><span id="cpu">—</span><span class="unit">%</span></div><div class="track"><div class="fill" id="cpu-bar"></div></div><div class="caption" id="cpu-caption">CORE UTILIZATION</div><div class="mini-bars" id="cores"></div></div></td>
+<td><div class="card gpu-card"><div class="label">02 / GRAPHICS</div><div class="card-title gpu">GPU</div><div class="number gpu"><span id="gpu">—</span><span class="unit">%</span></div><div class="track"><div class="fill gpu-fill" id="gpu-bar"></div></div><div class="caption">DEVICE UTILIZATION / 72s</div><div class="mini-bars gpu-history" id="gpu-history"></div></div></td>
+<td><div class="card memory"><div class="memory-top"><span class="pressure" id="pressure">压力 —</span><div class="card-title amber">MEMORY</div></div><div class="label">03 / UNIFIED MEMORY</div><div class="memory-value"><span id="memory">—</span><span class="memory-total" id="memory-total"> GB</span></div><table class="memory-bar"><tr><td class="app" id="app-bar" style="width:0%"></td><td class="wired" id="wired-bar" style="width:0%"></td><td class="compressed" id="compressed-bar" style="width:0%"></td><td id="free-bar"></td></tr></table><table class="legend"><tr><td><span class="dot app"></span>应用<b id="app">—</b></td><td><span class="dot wired"></span>系统锁定<b id="wired">—</b></td><td><span class="dot compressed"></span>压缩<b id="compressed">—</b></td></tr></table></div></td>
+</tr></table>
+<table class="panels ai-panels" id="ai-panels"><tr>
+<td><div class="card claude-card"><div class="ai-head"><span class="plan" id="claude-plan">—</span><div class="card-title claude">CLAUDE CODE</div><div class="ai-foot">今日 <b id="claude-tokens">—</b> tok · 输出 <b id="claude-output">—</b> · <span id="claude-msgs">—</span><span class="ai-sync" id="claude-sync">—</span></div></div>
+<table class="meters"><tr><td class="meter-key">5H <small>会话</small><span class="meter-reset" id="claude-5h-reset">—</span></td><td><div class="gauge"><div class="gauge-fill" id="claude-5h-bar" style="background:#ff7a45"></div><div class="gauge-seg"></div><div class="gauge-time" id="claude-5h-time"></div></div></td><td class="meter-pct claude" id="claude-5h-pct">—</td></tr>
+<tr class="meter-gap"><td></td><td></td><td></td></tr>
+<tr><td class="meter-key">7D <small>每周</small><span class="meter-reset" id="claude-7d-reset">—</span></td><td><div class="gauge"><div class="gauge-fill" id="claude-7d-bar" style="background:#ff7a45"></div><div class="gauge-seg"></div><div class="gauge-time" id="claude-7d-time"></div></div></td><td class="meter-pct claude" id="claude-7d-pct">—</td></tr></table></div></td>
+<td><div class="card codex-card"><div class="ai-head"><span class="plan" id="codex-plan">—</span><div class="card-title codex">CODEX</div><div class="ai-foot">今日 <b id="codex-tokens">—</b> tok · 输出 <b id="codex-output">—</b><span class="ai-sync" id="codex-sync">—</span></div></div>
+<table class="meters"><tr><td class="meter-key">5H <small>会话</small><span class="meter-reset" id="codex-5h-reset">—</span></td><td><div class="gauge"><div class="gauge-fill" id="codex-5h-bar" style="background:#9d8cff"></div><div class="gauge-seg"></div><div class="gauge-time" id="codex-5h-time"></div></div></td><td class="meter-pct codex" id="codex-5h-pct">—</td></tr>
+<tr class="meter-gap"><td></td><td></td><td></td></tr>
+<tr><td class="meter-key">7D <small>每周</small><span class="meter-reset" id="codex-7d-reset">—</span></td><td><div class="gauge"><div class="gauge-fill" id="codex-7d-bar" style="background:#9d8cff"></div><div class="gauge-seg"></div><div class="gauge-time" id="codex-7d-time"></div></div></td><td class="meter-pct codex" id="codex-7d-pct">—</td></tr></table></div></td>
+</tr></table>
+<table class="details"><tr><td><div class="detail-key">NETWORK / 网络</div><div class="detail-value" id="network">↓ —　↑ —</div></td><td><div class="detail-key">STORAGE / 磁盘剩余</div><div class="detail-value"><span id="disk">—</span><span class="detail-small" id="swap">SWAP —</span></div></td><td><div class="detail-key">LOAD / UPTIME</div><div class="detail-value" id="system">—</div></td></tr></table>
+<div class="footer"><span id="transport">USB LINK / 3s</span><span id="error"></span><span class="footer-right">SYNC<span id="updated">—</span></span></div>
+</div><script>var gpuHistory=[];
+function drawCores(values) {
+  var box=el('cores');
+  if (!box.childNodes.length) { for(var i=0;i<values.length;i++){var bar=document.createElement('i');box.appendChild(bar);} }
+  for(var j=0;j<values.length;j++){box.childNodes[j].style.height=Math.max(8,values[j])+'%';box.childNodes[j].style.opacity=(0.35+values[j]/155);}
+}
+function drawGpu(value) {
+  if(value===null){return;}
+  gpuHistory.push(value);if(gpuHistory.length>24){gpuHistory.shift();}
+  var box=el('gpu-history');
+  if(!box.childNodes.length){for(var i=0;i<24;i++){box.appendChild(document.createElement('i'));}}
+  for(var j=0;j<24;j++){var v=gpuHistory[j-(24-gpuHistory.length)];box.childNodes[j].style.height=v===undefined?'0%':Math.max(5,v)+'%';}
+}
+function fitScreen() {
+  var w=window.innerWidth||document.documentElement.clientWidth;
+  var h=window.innerHeight||document.documentElement.clientHeight;
+  document.body.className=(h<330?'compact ':h>560?'roomy ':'')+(w<h?'portrait':'landscape');
+  /* header 38 + details 34 + footer 12 + body padding 16 + row gaps 12 */
+  var free=Math.max(180,h-112);
+  var top=Math.round(free*0.5);
+  sizeCards('panels',top); sizeCards('ai-panels',free-top);
+}
+/* Android 4.2 WebKit does not resolve height:100% inside table cells, so size cards directly. */
+function sizeCards(id, height) {
+  var table=el(id), cards=table.getElementsByTagName('div');
+  table.style.height=height+'px';
+  for (var i=0;i<cards.length;i++) { if (/(^| )card( |$)/.test(cards[i].className)) { cards[i].style.height=height+'px'; } }
+}
+
+/* ES5 and script loading also work from file:// on Android 4.2. */
+var lastSample = null, lastTimestamp = 0, lastArrival = 0;
+var PAGE_VERSION='__PAGE_VERSION__', reloading=false;
+/* The monitor stamps each sample with the page version; reload stale tabs after an update. */
+function checkVersion(version) {
+  if (!version || reloading || PAGE_VERSION.charAt(0)==='_' || version===PAGE_VERSION) { return; }
+  reloading=true;
+  if (location.protocol==='file:') { location.href='index-'+version+'.html'; } else { location.reload(true); }
+}
+function el(id) { return document.getElementById(id); }
+function text(id, value) { var e=el(id); if ('textContent' in e) {e.textContent=value;} else {e.innerText=value;} }
+function gib(v) { return (v/1073741824).toFixed(1); }
+function rate(v) { return v>=1048576 ? (v/1048576).toFixed(1)+' MB/s' : Math.round(v/1024)+' KB/s'; }
+function pad(n) { return n<10?'0'+n:''+n; }
+function clock(epoch) { var d=new Date(epoch*1000); return pad(d.getHours())+':'+pad(d.getMinutes()); }
+function tokens(n) { return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'K':''+n; }
+function countdown(seconds) {
+  if (seconds<=0) { return '即将重置'; }
+  var m=Math.floor(seconds/60), h=Math.floor(m/60), d=Math.floor(h/24);
+  return '↻ '+(d?d+'d '+h%24+'h':h?h+'h '+pad(m%60)+'m':m+'m');
+}
+/* Draw one quota window: fill = used %, white tick = how much of the window has elapsed. */
+function drawWindow(prefix, item, color, now) {
+  var pct=el(prefix+'-pct'), tick=el(prefix+'-time');
+  if (!item) { text(prefix+'-pct','—'); text(prefix+'-reset','无数据'); el(prefix+'-bar').style.width='0%'; tick.style.display='none'; return; }
+  var p=item.percent;
+  pct.innerHTML=Math.round(p)+'<span class="unit">%</span>';
+  pct.className='meter-pct '+(p>=85?'hot':p>=60?'warm':color);
+  el(prefix+'-bar').style.width=p+'%';
+  el(prefix+'-bar').style.background=p>=85?'#ff3b6b':p>=60?'#ffbf58':(color==='claude'?'#ff7a45':'#9d8cff');
+  if (item.reset) { text(prefix+'-reset','已重置'); el(prefix+'-reset').className='meter-reset reset-tag'; tick.style.display='none'; return; }
+  el(prefix+'-reset').className='meter-reset';
+  if (item.resets_at) {
+    var left=item.resets_at-now;
+    text(prefix+'-reset',countdown(left));
+    if (item.window_minutes) {
+      var elapsed=Math.max(0,Math.min(100,100-100*left/(item.window_minutes*60)));
+      tick.style.left=elapsed+'%'; tick.style.display='block';
+    }
+  } else { text(prefix+'-reset','—'); tick.style.display='none'; }
+}
+function drawAi(ai, now) {
+  if (!ai) { return; }
+  var c=ai.claude||{}, x=ai.codex||{};
+  text('claude-plan',(c.plan||'—').toUpperCase());
+  drawWindow('claude-5h',c.five_hour,'claude',now); drawWindow('claude-7d',c.seven_day,'claude',now);
+  if (c.today) { text('claude-tokens',tokens(c.today.tokens)); text('claude-output',tokens(c.today.output)); text('claude-msgs',c.today.messages+' 条'); }
+  text('claude-sync',c.error?c.error:c.updated?'API '+clock(c.updated):'—');
+  el('claude-sync').className='ai-sync'+(c.error?' warm':'');
+  text('codex-plan',(x.plan||'—').toUpperCase());
+  drawWindow('codex-5h',x.primary,'codex',now); drawWindow('codex-7d',x.secondary,'codex',now);
+  if (x.today) { text('codex-tokens',tokens(x.today.tokens)); text('codex-output',tokens(x.today.output)); }
+  /* Codex only records quota when it is used, so show the snapshot age. */
+  text('codex-sync',x.error?x.error:x.updated?'记录 '+clock(x.updated):'—');
+  el('codex-sync').className='ai-sync'+(x.error?' warm':'');
+}
+function receiveMetrics(d) {
+  if (!d || !d.timestamp) { return; }
+  checkVersion(d.page_version);
+  fitScreen();
+  if (d.timestamp !== lastTimestamp) { lastArrival=new Date().getTime(); lastTimestamp=d.timestamp; }
+  lastSample=d;
+  text('machine', d.model.replace(/^Apple /,'')+' · '+d.cores+' 线程 · '+(d.memory?Math.round(d.memory.total/1073741824)+'GB':'内存读取中'));
+  text('cpu',Math.round(d.cpu)); text('gpu',d.gpu===null?'—':Math.round(d.gpu));
+  el('cpu-bar').style.width=d.cpu+'%'; el('gpu-bar').style.width=(d.gpu===null?0:d.gpu)+'%';
+  text('cpu-caption',d.cores+' THREADS / 核心负载'); drawCores(d.cpu_cores); drawGpu(d.gpu);
+  if (d.memory) {
+    var m=d.memory;
+    text('memory',gib(m.used)); text('memory-total',' / '+Math.round(m.total/1073741824)+' GB');
+    text('app',gib(m.app)+' GB');text('wired',gib(m.wired)+' GB');text('compressed',gib(m.compressed)+' GB');
+    el('app-bar').style.width=(100*m.app/m.total)+'%';el('wired-bar').style.width=(100*m.wired/m.total)+'%';
+    el('compressed-bar').style.width=(100*m.compressed/m.total)+'%';el('free-bar').style.width=Math.max(0,100-m.percent)+'%';
+  }
+  var label=d.pressure===1?'压力正常':d.pressure===2?'压力偏高':d.pressure===4?'压力很高':'压力未知';
+  text('pressure',label);el('pressure').style.color=d.pressure===1?'#00f0d0':'#ffbf58';
+  text('network','↓ '+rate(d.download)+'　↑ '+rate(d.upload));
+  text('disk',gib(d.disk_free)+' GB');text('swap','SWAP '+(d.swap<1073741824?Math.round(d.swap/1048576)+' MB':gib(d.swap)+' GB'));
+  var hours=Math.floor(d.uptime/3600);text('system',d.load.toFixed(2)+' / '+Math.floor(hours/24)+'d '+hours%24+'h');
+  var date=new Date(d.timestamp*1000);text('updated',pad(date.getHours())+':'+pad(date.getMinutes())+':'+pad(date.getSeconds()));
+  drawAi(d.ai, d.timestamp);
+  text('error',d.errors.join(' · '));checkStatus();
+}
+function checkStatus() {
+  var stale=!lastArrival || new Date().getTime()-lastArrival>12000;
+  text('live',!lastSample?'等待连接':stale?'数据已过期':'● LIVE');
+  el('live').className='live'+(stale?' stale':'');
+}
+function poll() {
+  var script=document.createElement('script');
+  script.src='mac-monitor-data.js?t='+new Date().getTime();
+  script.onload=script.onerror=function(){if(script.parentNode){script.parentNode.removeChild(script);}};
+  document.getElementsByTagName('head')[0].appendChild(script);
+}
+text('transport',location.protocol==='file:'?'USB LINK / 3s':(location.hostname==='127.0.0.1'||location.hostname==='localhost'?'LOCAL LINK / 3s':'WI-FI LINK / 3s'));
+fitScreen();window.addEventListener('resize',fitScreen,false);poll();setInterval(poll,3000);setInterval(checkStatus,1000);
+</script></body></html>
